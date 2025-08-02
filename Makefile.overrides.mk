@@ -28,6 +28,7 @@ ifeq ($(BUILD_WITH_CONTAINER),1)
 PHONYS := $(shell ls | grep -v Makefile)
 .PHONY: $(PHONYS)
 $(PHONYS):
+	@echo "Running in container: $(MAKE_DOCKER) $@"
 	@$(MAKE_DOCKER) $@
 endif
 
