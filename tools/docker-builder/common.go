@@ -16,6 +16,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"strings"
 )
 
@@ -64,6 +65,12 @@ func createArgs(args Args, target string, variant string, architecture string) m
 		m["TARGETARCH"] = arch
 		m["TARGETOS"] = os
 	}
+
+	// Support for custom SUPERCRONIC_URL in network restricted environments
+	if supercronicURL := os.Getenv("SUPERCRONIC_URL"); supercronicURL != "" {
+		m["SUPERCRONIC_URL"] = supercronicURL
+	}
+
 	return m
 }
 
